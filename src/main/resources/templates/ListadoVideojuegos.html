@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Listado de Videojuegos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="/starter-template.css" rel="stylesheet">
+    <link href="/css/listado.css" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="sidenav">
+            <a href="#about">GESTIÓN VIDEOJUEGOS</a>
+            <button class="dropdown-btn">Videojuegos
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-container">
+                <a href="/videojuego/alta">Alta</a>
+                <a href="/videojuego/baja">Baja</a>
+                <a href="/videojuego/modificacion">Modificación</a>
+                <a href="/videojuego/consulta">Consulta</a>
+                <a href="/videojuego/listado">Listado</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main">
+        <h1>Listado de Videojuegos</h1>
+
+        <div class="games-grid" th:if="${not #lists.isEmpty(listaVideojuegos)}">
+            <div class="game-card" th:each="videojuego : ${listaVideojuegos}">
+                <div class="game-image-container">
+                    <img th:src="@{'/imgs/' + ${videojuego.id} + '.jpg'}" th:alt="${videojuego.titulo}"
+                        onerror="this.style.display='none'; this.parentNode.innerHTML='<span style=\'color:#999\'>Sin Imagen</span>';" />
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title" th:text="${videojuego.titulo}">Título</h3>
+                    <p class="game-id"><small th:text="'ID: ' + ${videojuego.id}">ID: 1</small></p>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(listaVideojuegos)}">
+            <p>No hay videojuegos registrados.</p>
+        </div>
+    </div>
+
+    <script src="/webjars/jquery/jquery.min.js"></script>
+    <script src="/webjars/bootstrap/js/bootstrap.min.js"></script>
+    <script>
+        var dropdown = document.getElementsByClassName("dropdown-btn");
+        var i;
+        for (i = 0; i < dropdown.length; i++) {
+            dropdown[i].addEventListener("click", function () {
+                this.classList.toggle("active");
+                var dropdownContent = this.nextElementSibling;
+                if (dropdownContent.style.display === "block") {
+                    dropdownContent.style.display = "none";
+                } else {
+                    dropdownContent.style.display = "block";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

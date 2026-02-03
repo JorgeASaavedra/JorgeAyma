@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>Alta Videojuego</title>
+
+    <!-- FontAwesome y CSS propio -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="/starter-template.css" rel="stylesheet">
+
+    <!-- HTML5 shim para IE8 -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body>
+
+    <header>
+        <div class="sidenav">
+            <a href="#about">GESTIÓN VIDEOJUEGOS</a>
+            <button class="dropdown-btn">Videojuegos
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropdown-container">
+                <a href="/videojuego/alta">Alta</a>
+                <a href="/videojuego/baja">Baja</a>
+                <a href="/videojuego/modificacion">Modificación</a>
+                <a href="/videojuego/consulta">Consulta</a>
+                <a href="/videojuego/listado">Listado</a>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="main">
+        <h1>Alta Videojuego</h1>
+
+        <!-- Formulario adaptado para Thymeleaf y Videojuego -->
+        <form method="post" th:action="@{/videojuego/alta/submit}" th:object="${videojuegoForm}">
+            <table>
+                <tr>
+                    <td align="right"><label for="titulo">Título</label></td>
+                    <td><input type="text" id="titulo" placeholder="Título" th:field="*{titulo}" /></td>
+                </tr>
+                <tr>
+                    <td align="right"><label for="publisher">Publisher</label></td>
+                    <td><input type="text" id="publisher" placeholder="Publisher" th:field="*{publisher}" /></td>
+                </tr>
+                <tr>
+                    <td align="right"><label for="developer">Developer</label></td>
+                    <td><input type="text" id="developer" placeholder="Developer" th:field="*{developer}" /></td>
+                </tr>
+                <tr>
+                    <td align="right"><label for="genero">Género</label></td>
+                    <td><input type="text" id="genero" placeholder="Género" th:field="*{genero}" /></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><button type="submit">Enviar</button></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+    <!-- JS para dropdowns -->
+    <script>
+        var dropdown = document.getElementsByClassName("dropdown-btn");
+        var i;
+        for (i = 0; i < dropdown.length; i++) {
+            dropdown[i].addEventListener("click", function () {
+                this.classList.toggle("active");
+                var dropdownContent = this.nextElementSibling;
+                if (dropdownContent.style.display === "block") {
+                    dropdownContent.style.display = "none";
+                } else {
+                    dropdownContent.style.display = "block";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
